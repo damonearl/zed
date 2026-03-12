@@ -1,3 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# Commands
+
+## Build and run
+```sh
+cargo run                          # debug build
+cargo run --release                # release build
+cargo run ~/path/to/project        # run against specific project (avoids rebuild loop)
+```
+
+## Test
+```sh
+cargo test --workspace             # all tests
+cargo test -p <crate_name>         # tests for one crate
+cargo test <test_name>             # run a specific test by name
+cargo nextest run --workspace      # use nextest if "too many open files" errors occur
+```
+
+## Lint
+```sh
+./script/clippy                    # clippy + machete + typos + buf lint (use this, not cargo clippy)
+```
+
+# Architecture
+
+Zed is a GPU-accelerated code editor written in Rust, built on **GPUI** — a custom UI framework also in this repo. All ~220 crates live in `crates/`.
+
+### Key layers
+
+| Crate(s) | Role |
+|---|---|
+| `gpui` | GPU-accelerated UI framework: rendering, layout (flexbox), event dispatch, concurrency primitives |
+| `editor` | Core editor widget — text editing, cursors, selections, inline completions |
+| `project` | File management, LSP coordination, language detection |
+| `workspace` | Pane/dock/tab layout; the top-level window model |
+| `language`, `lsp` | Language understanding (syntax, symbols) and LSP communication |
+| `ui`, `theme` | Shared UI components and theming |
+| `collab`, `rpc`, `client` | Real-time collaboration server and client |
+| `language_model`, `language_models` | LLM abstraction + provider impls (Anthropic, OpenAI, etc.) |
+| `vim` | Vim mode |
+| `terminal`, `terminal_view` | Integrated terminal |
+| `git`, `git_ui` | Git operations and UI |
+| `extension`, `extension_host` | Extension system |
+| `db` | Embedded SQLite via `sqlez` |
+| `settings` | Layered settings (default → user → project) |
+| `zed` | Main binary entry point |
+
+### GPUI single-threaded model
+All entity reads/updates and rendering happen on a single foreground thread. Background work uses `cx.background_spawn()`; foreground async tasks use `cx.spawn()`. See the GPUI section below for full details.
+
 # Rust coding guidelines
 
 * Prioritize code correctness and clarity. Speed and efficiency are secondary priorities unless otherwise specified.

@@ -10190,6 +10190,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "markdown_live_editor"
+version = "0.1.0"
+dependencies = [
+ "editor",
+ "gpui",
+ "multi_buffer",
+ "pulldown-cmark 0.13.0",
+ "ui",
+]
+
+[[package]]
 name = "markdown_preview"
 version = "0.1.0"
 dependencies = [
@@ -21842,6 +21853,7 @@ dependencies = [
  "line_ending_selector",
  "log",
  "markdown",
+ "markdown_live_editor",
  "markdown_preview",
  "menu",
  "migrator",

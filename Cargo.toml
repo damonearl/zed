@@ -121,6 +121,7 @@ members = [
     "crates/lmstudio",
     "crates/lsp",
     "crates/markdown",
+    "crates/markdown_live_editor",
     "crates/markdown_preview",
     "crates/media",
     "crates/menu",
@@ -365,6 +366,7 @@ livekit_client = { path = "crates/livekit_client" }
 lmstudio = { path = "crates/lmstudio" }
 lsp = { path = "crates/lsp" }
 markdown = { path = "crates/markdown" }
+markdown_live_editor = { path = "crates/markdown_live_editor" }
 markdown_preview = { path = "crates/markdown_preview" }
 svg_preview = { path = "crates/svg_preview" }
 media = { path = "crates/media" }
